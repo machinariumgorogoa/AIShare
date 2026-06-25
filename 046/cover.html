@@ -27,7 +27,7 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--deep-bg)
 .overlay {
   position:fixed; inset:0; z-index:20;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  background: radial-gradient(circle at center, rgba(2,6,23,0.85) 0%, rgba(2,6,23,0.98) 100%);
+  background: radial-gradient(circle at center, rgba(2,6,23,0.45) 0%, rgba(2,6,23,0.75) 100%);
 }
 
 /* Star Wars Crawl */
@@ -51,7 +51,7 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--deep-bg)
 .crawl-text {
   color:rgba(241,245,249,0.5); font-size:1rem; line-height:2.4;
   letter-spacing:0.06em; max-width:680px; margin:0 auto;
-  text-shadow:0 0 8px rgba(124,58,237,0.15);
+  text-shadow:0 0 12px rgba(2,6,23,0.7), 0 0 24px rgba(124,58,237,0.3);
 }
 .crawl-text strong { color:rgba(167,139,250,0.85); font-weight:600; }
 .crawl-text .divider { color:rgba(241,245,249,0.25); margin:20px 0; display:block; }
@@ -69,8 +69,9 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--deep-bg)
 @keyframes titleGlow { 0%,100% { text-shadow:0 0 40px var(--violet-glow), 0 0 80px rgba(124,58,237,0.25); } 50% { text-shadow:0 0 70px rgba(167,139,250,0.6), 0 0 120px rgba(124,58,237,0.35); } }
 
 .click-hint {
-  font-size:0.75rem; color:rgba(241,245,249,0.35); letter-spacing:0.3em;
+  font-size:0.75rem; color:rgba(241,245,249,0.55); letter-spacing:0.3em;
   text-transform:uppercase; text-align:center; animation:hintPulse 2.5s ease-in-out infinite;
+  text-shadow:0 0 8px rgba(2,6,23,0.6), 0 0 16px rgba(124,58,237,0.2);
 }
 @keyframes hintPulse { 0%,100% { opacity:0.25; } 50% { opacity:0.6; } }
 
@@ -275,7 +276,7 @@ function initStars() {
         x: Math.random() * W,
         y: Math.random() * H,
         size: (Math.random() * 1.5 + 0.3) * (1 - layer * 0.35),
-        baseAlpha: (0.4 + Math.random() * 0.6) * (1 - layer * 0.25),
+        baseAlpha: (0.55 + Math.random() * 0.45) * (1 - layer * 0.25),
         twinkle: Math.random() * Math.PI * 2,
         twinkleSpeed: (Math.random() * 0.03 + 0.005) * (1 + layer * 0.5),
         color: colors[layer][Math.floor(Math.random() * colors[layer].length)],
