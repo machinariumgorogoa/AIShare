@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>AI Share Session #46 — QClaw</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap');
+:root {
+  --violet: #7C3AED;
+  --violet-light: #A78BFA;
+  --violet-glow: rgba(124, 58, 237, 0.5);
+  --deep-bg: #020617;
+  --text: #F1F5F9;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:100%; height:100%; overflow:hidden; background:var(--deep-bg); font-family:'Inter', sans-serif; touch-action: none; }
+
+/* ════════════════════════════════════════
+   CANVAS 星空层 — 深邃背景
+   ════════════════════════════════════════ */
+#starfield-canvas { position:fixed; inset:0; z-index:0; }
+
+/* ════════════════════════════════════════
+   覆盖层 — 星球大战字幕 + 标题
+   ════════════════════════════════════════ */
+.overlay {
+  position:fixed; inset:0; z-index:20;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background: radial-gradient(circle at center, rgba(2,6,23,0.85) 0%, rgba(2,6,23,0.98) 100%);
+}
+
+/* Star Wars Crawl */
+.crawl-stage {
+  width:100%; max-width:900px; height:40vh; overflow:hidden;
+  position:relative; perspective:500px;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+}
+.crawl-content {
+  position:absolute; bottom:0; width:100%; text-align:center;
+  transform-origin:50% 100%;
+  transform:rotateX(20deg) translateY(50%);
+  will-change: transform;
+  animation: crawlUp 300s linear infinite;
+}
+@keyframes crawlUp {
+  0% { transform:rotateX(20deg) translateY(80%); }
+  100% { transform:rotateX(20deg) translateY(-800%); }
+}
+.crawl-text {
+  color:rgba(241,245,249,0.5); font-size:1rem; line-height:2.4;
+  letter-spacing:0.06em; max-width:680px; margin:0 auto;
+  text-shadow:0 0 8px rgba(124,58,237,0.15);
+}
+.crawl-text strong { color:rgba(167,139,250,0.85); font-weight:600; }
+.crawl-text .divider { color:rgba(241,245,249,0.25); margin:20px 0; display:block; }
+
+/* Main Title */
+.main-title {
+  font-family:'Orbitron', sans-serif; font-weight:900;
+  font-size:clamp(2rem, 5vw, 3.5rem);
+  color:var(--violet-light); text-shadow:0 0 40px var(--violet-glow), 0 0 80px rgba(124,58,237,0.25);
+  letter-spacing:0.15em; text-align:center; cursor:pointer; position:relative; z-index:25;
+  margin:24px 0 16px; transition:transform 0.3s ease, text-shadow 0.3s ease;
+  animation: titleGlow 3s ease-in-out infinite;
+}
+.main-title:hover { transform:scale(1.05); text-shadow:0 0 60px rgba(167,139,250,0.7); }
+@keyframes titleGlow { 0%,100% { text-shadow:0 0 40px var(--violet-glow), 0 0 80px rgba(124,58,237,0.25); } 50% { text-shadow:0 0 70px rgba(167,139,250,0.6), 0 0 120px rgba(124,58,237,0.35); } }
+
+.click-hint {
+  font-size:0.75rem; color:rgba(241,245,249,0.35); letter-spacing:0.3em;
+  text-transform:uppercase; text-align:center; animation:hintPulse 2.5s ease-in-out infinite;
+}
+@keyframes hintPulse { 0%,100% { opacity:0.25; } 50% { opacity:0.6; } }
+
+/* Footer */
+.footer-stamp {
+  position:fixed; bottom:20px; left:0; right:0; text-align:center;
+  font-size:0.7rem; color:rgba(241,245,249,0.2); letter-spacing:0.15em; z-index:30;
+  font-family:'Inter', sans-serif; font-weight:300;
+}
+
+/* Responsive */
+@media (max-width:768px) {
+  .crawl-text { font-size:0.85rem; line-height:2.2; }
+  .main-title { font-size:1.6rem; margin:16px 0; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="starfield-canvas"></canvas>
+
+<!-- ═══ Overlay: 直接展示 ═══ -->
+<div class="overlay" id="overlay">
+  <div class="crawl-stage">
+    <div class="crawl-content">
+      <div class="crawl-text" id="crawl-text">
+<p>在 <strong>AI</strong> 的宇宙中，每一次分享</p>
+<p>都是一次穿越认知虫洞的旅行</p>
+<p>我们探索智能体的边界</p>
+<p>连接工具、知识与行动的无限可能</p>
+<span class="divider">—</span>
+<p>从 <strong>QClaw</strong> 到 <strong>WorkBuddy</strong> 到 <strong>Marvis</strong></p>
+<p>腾讯正在编织一张 <strong>Agent</strong> 的星图</p>
+<p>而你，正在这场航行中</p>
+<span class="divider">—</span>
+<p>在这个被智能体重新定义的时代</p>
+<p>每一个工具都是一颗星辰</p>
+<p>每一个连接器都是一条航线</p>
+<p>每一个专家都是一位引路人</p>
+<span class="divider">—</span>
+<p>当 <strong>135</strong> 位专家在等待被唤醒</p>
+<p>当 <strong>11000+</strong> 技能在技能广场闪烁</p>
+<p>当微信消息成为启动宇宙的指令</p>
+<p>你手中的终端，就是整个舰队的指挥台</p>
+<span class="divider">—</span>
+<p>今日主题</p>
+<p><strong>QClaw 智能体实战培训</strong></p>
+<p>从认知到上手，60 分钟全程实战</p>
+<span class="divider">—</span>
+<p>让智能体为你工作</p>
+<p>而不是你为工具工作</p>
+<span class="divider">—</span>
+<p>欢迎登舰</p>
+<p>machinairum · AI 分享会第 46 场</p>
+<p>在 <strong>AI</strong> 的宇宙中，每一次分享</p>
+<p>都是一次穿越认知虫洞的旅行</p>
+<p>我们探索智能体的边界</p>
+<p>连接工具、知识与行动的无限可能</p>
+<span class="divider">—</span>
+<p>从 <strong>QClaw</strong> 到 <strong>WorkBuddy</strong> 到 <strong>Marvis</strong></p>
+<p>腾讯正在编织一张 <strong>Agent</strong> 的星图</p>
+<p>而你，正在这场航行中</p>
+<span class="divider">—</span>
+<p>在这个被智能体重新定义的时代</p>
+<p>每一个工具都是一颗星辰</p>
+<p>每一个连接器都是一条航线</p>
+<p>每一个专家都是一位引路人</p>
+<span class="divider">—</span>
+<p>当 <strong>135</strong> 位专家在等待被唤醒</p>
+<p>当 <strong>11000+</strong> 技能在技能广场闪烁</p>
+<p>当微信消息成为启动宇宙的指令</p>
+<p>你手中的终端，就是整个舰队的指挥台</p>
+<span class="divider">—</span>
+<p>今日主题</p>
+<p><strong>QClaw 智能体实战培训</strong></p>
+<p>从认知到上手，60 分钟全程实战</p>
+<span class="divider">—</span>
+<p>让智能体为你工作</p>
+<p>而不是你为工具工作</p>
+<span class="divider">—</span>
+<p>欢迎登舰</p>
+<p>machinairum · AI 分享会第 46 场</p>
+<p>在 <strong>AI</strong> 的宇宙中，每一次分享</p>
+<p>都是一次穿越认知虫洞的旅行</p>
+<p>我们探索智能体的边界</p>
+<p>连接工具、知识与行动的无限可能</p>
+<span class="divider">—</span>
+<p>从 <strong>QClaw</strong> 到 <strong>WorkBuddy</strong> 到 <strong>Marvis</strong></p>
+<p>腾讯正在编织一张 <strong>Agent</strong> 的星图</p>
+<p>而你，正在这场航行中</p>
+<span class="divider">—</span>
+<p>在这个被智能体重新定义的时代</p>
+<p>每一个工具都是一颗星辰</p>
+<p>每一个连接器都是一条航线</p>
+<p>每一个专家都是一位引路人</p>
+<span class="divider">—</span>
+<p>当 <strong>135</strong> 位专家在等待被唤醒</p>
+<p>当 <strong>11000+</strong> 技能在技能广场闪烁</p>
+<p>当微信消息成为启动宇宙的指令</p>
+<p>你手中的终端，就是整个舰队的指挥台</p>
+<span class="divider">—</span>
+<p>今日主题</p>
+<p><strong>QClaw 智能体实战培训</strong></p>
+<p>从认知到上手，60 分钟全程实战</p>
+<span class="divider">—</span>
+<p>让智能体为你工作</p>
+<p>而不是你为工具工作</p>
+<span class="divider">—</span>
+<p>欢迎登舰</p>
+<p>machinairum · AI 分享会第 46 场</p>
+<p>在 <strong>AI</strong> 的宇宙中，每一次分享</p>
+<p>都是一次穿越认知虫洞的旅行</p>
+<p>我们探索智能体的边界</p>
+<p>连接工具、知识与行动的无限可能</p>
+<span class="divider">—</span>
+<p>从 <strong>QClaw</strong> 到 <strong>WorkBuddy</strong> 到 <strong>Marvis</strong></p>
+<p>腾讯正在编织一张 <strong>Agent</strong> 的星图</p>
+<p>而你，正在这场航行中</p>
+<span class="divider">—</span>
+<p>在这个被智能体重新定义的时代</p>
+<p>每一个工具都是一颗星辰</p>
+<p>每一个连接器都是一条航线</p>
+<p>每一个专家都是一位引路人</p>
+<span class="divider">—</span>
+<p>当 <strong>135</strong> 位专家在等待被唤醒</p>
+<p>当 <strong>11000+</strong> 技能在技能广场闪烁</p>
+<p>当微信消息成为启动宇宙的指令</p>
+<p>你手中的终端，就是整个舰队的指挥台</p>
+<span class="divider">—</span>
+<p>今日主题</p>
+<p><strong>QClaw 智能体实战培训</strong></p>
+<p>从认知到上手，60 分钟全程实战</p>
+<span class="divider">—</span>
+<p>让智能体为你工作</p>
+<p>而不是你为工具工作</p>
+<span class="divider">—</span>
+<p>欢迎登舰</p>
+<p>machinairum · AI 分享会第 46 场</p>
+<p>在 <strong>AI</strong> 的宇宙中，每一次分享</p>
+<p>都是一次穿越认知虫洞的旅行</p>
+<p>我们探索智能体的边界</p>
+<p>连接工具、知识与行动的无限可能</p>
+<span class="divider">—</span>
+<p>从 <strong>QClaw</strong> 到 <strong>WorkBuddy</strong> 到 <strong>Marvis</strong></p>
+<p>腾讯正在编织一张 <strong>Agent</strong> 的星图</p>
+<p>而你，正在这场航行中</p>
+<span class="divider">—</span>
+<p>在这个被智能体重新定义的时代</p>
+<p>每一个工具都是一颗星辰</p>
+<p>每一个连接器都是一条航线</p>
+<p>每一个专家都是一位引路人</p>
+<span class="divider">—</span>
+<p>当 <strong>135</strong> 位专家在等待被唤醒</p>
+<p>当 <strong>11000+</strong> 技能在技能广场闪烁</p>
+<p>当微信消息成为启动宇宙的指令</p>
+<p>你手中的终端，就是整个舰队的指挥台</p>
+<span class="divider">—</span>
+<p>今日主题</p>
+<p><strong>QClaw 智能体实战培训</strong></p>
+<p>从认知到上手，60 分钟全程实战</p>
+<span class="divider">—</span>
+<p>让智能体为你工作</p>
+<p>而不是你为工具工作</p>
+<span class="divider">—</span>
+<p>欢迎登舰</p>
+<p>machinairum · AI 分享会第 46 场</p>
+      </div>
+    </div>
+  </div>
+  <h1 class="main-title" id="main-title">AI分享会第46场</h1>
+  <div class="click-hint">点击文字 · 开启课程</div>
+</div>
+
+<div class="footer-stamp">deck design & deliver by machinairum</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   Deep Starfield Engine
+   ═══════════════════════════════════════════════════════════ */
+const canvas = document.getElementById('starfield-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, stars = [], nebulae = [], meteors = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+  initStars();
+  initNebulae();
+}
+
+function initStars() {
+  stars = [];
+  const counts = [Math.floor(W*H/8000), Math.floor(W*H/25000), Math.floor(W*H/80000)];
+  const colors = [
+    ['rgba(255,255,255,', 'rgba(200,200,255,', 'rgba(255,220,200,'],
+    ['rgba(180,180,220,', 'rgba(150,150,200,'],
+    ['rgba(120,120,160,']
+  ];
+  for (let layer = 0; layer < 3; layer++) {
+    for (let i = 0; i < counts[layer]; i++) {
+      stars.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        size: (Math.random() * 1.5 + 0.3) * (1 - layer * 0.35),
+        baseAlpha: (0.4 + Math.random() * 0.6) * (1 - layer * 0.25),
+        twinkle: Math.random() * Math.PI * 2,
+        twinkleSpeed: (Math.random() * 0.03 + 0.005) * (1 + layer * 0.5),
+        color: colors[layer][Math.floor(Math.random() * colors[layer].length)],
+        layer: layer,
+        hasCross: layer === 0 && Math.random() < 0.08
+      });
+    }
+  }
+}
+
+function initNebulae() {
+  nebulae = [];
+  const count = Math.floor(Math.min(W, H) / 300) + 2;
+  for (let i = 0; i < count; i++) {
+    nebulae.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      radius: Math.random() * 300 + 200,
+      hue: Math.random() < 0.5 ? 260 : 220,
+      alpha: Math.random() * 0.04 + 0.015,
+      drift: { x: (Math.random() - 0.5) * 0.05, y: (Math.random() - 0.5) * 0.05 }
+    });
+  }
+}
+
+function spawnMeteor() {
+  if (meteors.length < 6 && Math.random() < 0.015) {
+    const startX = Math.random() < 0.5 ? -50 : Math.random() * W;
+    const startY = Math.random() * H * 0.4;
+    meteors.push({
+      x: startX, y: startY,
+      vx: Math.random() * 2.5 + 1.2,
+      vy: Math.random() * 1.5 + 1.0,
+      length: Math.random() * 120 + 60,
+      life: 1, decay: 0.007
+    });
+  }
+}
+
+function drawStar(s) {
+  s.twinkle += s.twinkleSpeed;
+  const twinkle = Math.sin(s.twinkle);
+  const alpha = s.baseAlpha + twinkle * 0.5 * s.baseAlpha;
+  const clampedAlpha = Math.max(0.05, Math.min(1, alpha));
+  const pulseSize = s.size * (1 + twinkle * 0.35);
+
+  ctx.beginPath();
+  ctx.arc(s.x, s.y, Math.max(0.3, pulseSize), 0, Math.PI * 2);
+  ctx.fillStyle = s.color + clampedAlpha + ')';
+  ctx.fill();
+
+  if (s.hasCross && clampedAlpha > 0.4) {
+    const crossLen = s.size * 5;
+    ctx.beginPath();
+    ctx.moveTo(s.x - crossLen, s.y); ctx.lineTo(s.x + crossLen, s.y);
+    ctx.moveTo(s.x, s.y - crossLen); ctx.lineTo(s.x, s.y + crossLen);
+    ctx.strokeStyle = s.color + (clampedAlpha * 0.5) + ')';
+    ctx.lineWidth = 0.5;
+    ctx.stroke();
+  }
+}
+
+function drawNebula(n) {
+  n.x += n.drift.x; n.y += n.drift.y;
+  if (n.x < -n.radius) n.x = W + n.radius;
+  if (n.x > W + n.radius) n.x = -n.radius;
+  if (n.y < -n.radius) n.y = H + n.radius;
+  if (n.y > H + n.radius) n.y = -n.radius;
+
+  const grad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.radius);
+  grad.addColorStop(0, `hsla(${n.hue}, 70%, 60%, ${n.alpha})`);
+  grad.addColorStop(0.4, `hsla(${n.hue}, 60%, 50%, ${n.alpha * 0.5})`);
+  grad.addColorStop(1, `hsla(${n.hue}, 50%, 40%, 0)`);
+  ctx.fillStyle = grad;
+  ctx.fillRect(n.x - n.radius, n.y - n.radius, n.radius * 2, n.radius * 2);
+}
+
+function drawMeteor(m) {
+  const tailX = m.x - m.vx * (m.length / 3);
+  const tailY = m.y - m.vy * (m.length / 3);
+  const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
+  grad.addColorStop(0, `rgba(255,255,255,${m.life})`);
+  grad.addColorStop(0.3, `rgba(167,139,250,${m.life * 0.6})`);
+  grad.addColorStop(1, `rgba(124,58,237,0)`);
+  ctx.beginPath();
+  ctx.moveTo(m.x, m.y);
+  ctx.lineTo(tailX, tailY);
+  ctx.strokeStyle = grad;
+  ctx.lineWidth = 2;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(m.x, m.y, 2, 0, Math.PI * 2);
+  ctx.fillStyle = `rgba(255,255,255,${m.life})`;
+  ctx.fill();
+}
+
+function animate() {
+  ctx.fillStyle = 'rgba(2, 6, 23, 0.25)';
+  ctx.fillRect(0, 0, W, H);
+
+  for (const n of nebulae) drawNebula(n);
+  for (const s of stars) drawStar(s);
+
+  spawnMeteor();
+  for (let i = meteors.length - 1; i >= 0; i--) {
+    const m = meteors[i];
+    m.x += m.vx; m.y += m.vy; m.life -= m.decay;
+    drawMeteor(m);
+    if (m.life <= 0 || m.x > W + 100 || m.y > H + 100) meteors.splice(i, 1);
+  }
+
+  requestAnimationFrame(animate);
+}
+
+resize();
+window.addEventListener('resize', resize);
+animate();
+
+/* ═══════════════════════════════════════════════════════════
+   Interaction
+   ═══════════════════════════════════════════════════════════ */
+const title = document.getElementById('main-title');
+title.addEventListener('click', () => {
+  window.location.href = 'qclaw_training.html';
+});
+</script>
+</body>
+</html>
