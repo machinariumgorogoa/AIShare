@@ -220,6 +220,22 @@
             font-size: clamp(12px, 1vw, 18px);
         }
 
+        /* ===== 目录页：无图，内容全宽双栏 ===== */
+        .slide-layout.toc-split {
+            justify-content: center;
+        }
+        .slide-layout.toc-split > .slide-content {
+            flex: 1 1 100%;
+            width: 100%;
+            max-width: 1100px;
+            align-items: center;
+        }
+        .slide-layout.toc-split .toc-grid {
+            grid-template-columns: 1fr 1fr;
+            width: 100%;
+            max-width: 1000px;
+        }
+
         @media (max-width: 768px) {
             .slide-layout {
                 flex-direction: column;
@@ -750,7 +766,7 @@
         <!-- SLIDE 2: 课程目录 -->
         <!-- ============================================================ -->
         <div class="slide" data-index="1">
-    <div class="slide-layout">
+    <div class="slide-layout toc-split">
 
             <div class="slide-content">
                 <div class="slide-title">
@@ -779,9 +795,7 @@
                     共 10 章 · 含 9 场实战演练
                 </div>
             </div>
-<div class="slide-image">
-            <img src="./assets/02.JPG" alt="Slide 2">
-        </div>
+
     </div>
         </div>
 
@@ -814,7 +828,7 @@
                 </div>
             </div>
 <div class="slide-image">
-            <img src="./assets/03.JPG" alt="Slide 3">
+            <img src="./assets/02.JPG" alt="Slide 2">
         </div>
     </div>
         </div>
@@ -847,7 +861,7 @@
                 </div>
             </div>
 <div class="slide-image">
-            <img src="./assets/04.JPG" alt="Slide 4">
+            <img src="./assets/03.JPG" alt="Slide 3">
         </div>
     </div>
         </div>
@@ -880,7 +894,7 @@
                 </div>
             </div>
 <div class="slide-image">
-            <img src="./assets/05.JPG" alt="Slide 5">
+            <img src="./assets/04.JPG" alt="Slide 4">
         </div>
     </div>
         </div>
@@ -912,7 +926,7 @@
                 </div>
             </div>
 <div class="slide-image">
-            <img src="./assets/06.JPG" alt="Slide 6">
+            <img src="./assets/05.JPG" alt="Slide 5">
         </div>
     </div>
         </div>
@@ -944,7 +958,7 @@
                 </div>
             </div>
 <div class="slide-image">
-            <img src="./assets/07.JPG" alt="Slide 7">
+            <img src="./assets/06.JPG" alt="Slide 6">
         </div>
     </div>
         </div>
@@ -979,7 +993,7 @@
                 </div>
             </div>
 <div class="slide-image">
-            <img src="./assets/08.JPG" alt="Slide 8">
+            <img src="./assets/07.JPG" alt="Slide 7">
         </div>
     </div>
         </div>
@@ -1013,7 +1027,7 @@
                 </div>
             </div>
 <div class="slide-image">
-            <img src="./assets/09.JPG" alt="Slide 9">
+            <img src="./assets/08.JPG" alt="Slide 8">
         </div>
     </div>
         </div>
@@ -1046,7 +1060,7 @@
                 </div>
             </div>
 <div class="slide-image">
-            <img src="./assets/10.JPG" alt="Slide 10">
+            <img src="./assets/09.JPG" alt="Slide 9">
         </div>
     </div>
         </div>
@@ -1080,7 +1094,7 @@
                 </div>
             </div>
 <div class="slide-image">
-            <img src="./assets/11.JPG" alt="Slide 11">
+            <img src="./assets/10.JPG" alt="Slide 10">
         </div>
     </div>
         </div>
@@ -1115,7 +1129,7 @@
                 </div>
             </div>
 <div class="slide-image">
-            <img src="./assets/12.JPG" alt="Slide 12">
+            <img src="./assets/11.JPG" alt="Slide 11">
         </div>
     </div>
         </div>
@@ -1153,7 +1167,7 @@
                 </div>
             </div>
 <div class="slide-image">
-            <img src="./assets/13.JPG" alt="Slide 13">
+            <img src="./assets/12.JPG" alt="Slide 12">
         </div>
     </div>
         </div>
@@ -1187,7 +1201,7 @@
                 </div>
             </div>
 <div class="slide-image">
-            <img src="./assets/14.JPG" alt="Slide 14">
+            <img src="./assets/13.JPG" alt="Slide 13">
         </div>
     </div>
         </div>
@@ -1220,7 +1234,7 @@
                 </div>
             </div>
 <div class="slide-image">
-            <img src="./assets/15.JPG" alt="Slide 15">
+            <img src="./assets/14.JPG" alt="Slide 14">
         </div>
     </div>
         </div>
@@ -1259,7 +1273,9 @@
                     ✦ 感谢参与 · 第49场 AI分享会 ✦
                 </div>
             </div>
-<div class="slide-image empty"></div>
+<div class="slide-image">
+            <img src="./assets/15.JPG" alt="Slide 15">
+        </div>
     </div>
         </div>
 
