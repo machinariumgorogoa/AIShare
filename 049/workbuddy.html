@@ -175,6 +175,76 @@
             gap: clamp(8px, 1.5vh, 24px);
         }
 
+        /* ===== 双栏布局：左侧内容 + 右侧幻灯片图 ===== */
+        .slide-layout {
+            width: 100%;
+            max-width: 1400px;
+            height: 100%;
+            max-height: 90vh;
+            display: flex;
+            align-items: stretch;
+            gap: clamp(20px, 3vw, 48px);
+        }
+
+        .slide-layout > .slide-content {
+            flex: 1 1 60%;
+            min-width: 0;
+            width: auto;
+            max-width: none;
+            height: auto;
+            max-height: 100%;
+            overflow-y: auto;
+        }
+
+        .slide-image {
+            flex: 0 0 38%;
+            min-width: 260px;
+            max-width: 560px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .slide-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 16px;
+        }
+
+        .slide-image.empty::before {
+            content: "（示意图）";
+            color: var(--text-secondary);
+            opacity: 0.4;
+            font-size: clamp(12px, 1vw, 18px);
+        }
+
+        @media (max-width: 768px) {
+            .slide-layout {
+                flex-direction: column;
+                gap: clamp(12px, 2vh, 24px);
+            }
+            .slide-layout > .slide-content {
+                flex: 1 1 auto;
+                width: 100%;
+                max-height: 60%;
+            }
+            .slide-image {
+                flex: 0 0 auto;
+                width: 100%;
+                max-width: none;
+                height: 35%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .slide-image {
+                height: 30%;
+                min-width: 0;
+            }
+        }
+
         /* ===== 玻璃卡片 ===== */
         .glass-card {
             background: var(--glass-bg);
@@ -632,6 +702,8 @@
         <!-- SLIDE 1: 标题页 -->
         <!-- ============================================================ -->
         <div class="slide active" data-index="0">
+    <div class="slide-layout">
+
             <div class="slide-content" style="justify-content:center;gap:clamp(6px,1vh,20px);">
                 <div class="glass-card" style="text-align:center;padding:clamp(24px,5vh,64px) clamp(20px,4vw,56px);">
                     <div style="display:flex;justify-content:center;margin-bottom:clamp(8px,1.2vh,20px);">
@@ -668,12 +740,18 @@
                     </div>
                 </div>
             </div>
+<div class="slide-image">
+            <img src="./assets/01.JPG" alt="Slide 1">
+        </div>
+    </div>
         </div>
 
         <!-- ============================================================ -->
         <!-- SLIDE 2: 课程目录 -->
         <!-- ============================================================ -->
         <div class="slide" data-index="1">
+    <div class="slide-layout">
+
             <div class="slide-content">
                 <div class="slide-title">
                     <span class="title-icon">
@@ -701,12 +779,18 @@
                     共 10 章 · 含 9 场实战演练
                 </div>
             </div>
+<div class="slide-image">
+            <img src="./assets/02.JPG" alt="Slide 2">
+        </div>
+    </div>
         </div>
 
         <!-- ============================================================ -->
         <!-- SLIDE 3: 第1章 -->
         <!-- ============================================================ -->
         <div class="slide" data-index="2">
+    <div class="slide-layout">
+
             <div class="slide-content">
                 <div class="slide-title">
                     <span class="title-icon">
@@ -729,12 +813,18 @@
                     <span>✦ 2025 问答时代 → 2026 智能体时代</span>
                 </div>
             </div>
+<div class="slide-image">
+            <img src="./assets/03.JPG" alt="Slide 3">
+        </div>
+    </div>
         </div>
 
         <!-- ============================================================ -->
         <!-- SLIDE 4: 第2章 -->
         <!-- ============================================================ -->
         <div class="slide" data-index="3">
+    <div class="slide-layout">
+
             <div class="slide-content">
                 <div class="slide-title">
                     <span class="title-icon">
@@ -756,12 +846,18 @@
                     ✦ 腾讯生态 · 微信联动 · 国内同类第一
                 </div>
             </div>
+<div class="slide-image">
+            <img src="./assets/04.JPG" alt="Slide 4">
+        </div>
+    </div>
         </div>
 
         <!-- ============================================================ -->
         <!-- SLIDE 5: 实战演练1 & 2 -->
         <!-- ============================================================ -->
         <div class="slide" data-index="4">
+    <div class="slide-layout">
+
             <div class="slide-content">
                 <div class="slide-title">
                     <span class="title-icon">
@@ -783,12 +879,18 @@
                     <span>✦ 微信绑定 · 聊天风格 · 自定义指令</span>
                 </div>
             </div>
+<div class="slide-image">
+            <img src="./assets/05.JPG" alt="Slide 5">
+        </div>
+    </div>
         </div>
 
         <!-- ============================================================ -->
         <!-- SLIDE 6: 第3章 -->
         <!-- ============================================================ -->
         <div class="slide" data-index="5">
+    <div class="slide-layout">
+
             <div class="slide-content">
                 <div class="slide-title">
                     <span class="title-icon">
@@ -809,12 +911,18 @@
                     ✦ 权限隔离 · 上下文纯净 · 便于追溯 · 团队协作
                 </div>
             </div>
+<div class="slide-image">
+            <img src="./assets/06.JPG" alt="Slide 6">
+        </div>
+    </div>
         </div>
 
         <!-- ============================================================ -->
         <!-- SLIDE 7: 实战3 + 第4章 -->
         <!-- ============================================================ -->
         <div class="slide" data-index="6">
+    <div class="slide-layout">
+
             <div class="slide-content">
                 <div class="slide-title">
                     <span class="title-icon">
@@ -835,12 +943,18 @@
                     ✦ 云端记忆 · 用户级记忆 · 工作区记忆
                 </div>
             </div>
+<div class="slide-image">
+            <img src="./assets/07.JPG" alt="Slide 7">
+        </div>
+    </div>
         </div>
 
         <!-- ============================================================ -->
         <!-- SLIDE 8: 实战4 + 第5章上 -->
         <!-- ============================================================ -->
         <div class="slide" data-index="7">
+    <div class="slide-layout">
+
             <div class="slide-content">
                 <div class="slide-title">
                     <span class="title-icon">
@@ -864,12 +978,18 @@
                     ✦ /help · /clear · 自然语言驱动
                 </div>
             </div>
+<div class="slide-image">
+            <img src="./assets/08.JPG" alt="Slide 8">
+        </div>
+    </div>
         </div>
 
         <!-- ============================================================ -->
         <!-- SLIDE 9: 第5章下 -->
         <!-- ============================================================ -->
         <div class="slide" data-index="8">
+    <div class="slide-layout">
+
             <div class="slide-content">
                 <div class="slide-title">
                     <span class="title-icon">
@@ -892,12 +1012,18 @@
                     ✦ OCR识别 · 结构化输出 · 风险提示
                 </div>
             </div>
+<div class="slide-image">
+            <img src="./assets/09.JPG" alt="Slide 9">
+        </div>
+    </div>
         </div>
 
         <!-- ============================================================ -->
         <!-- SLIDE 10: 第6章上 -->
         <!-- ============================================================ -->
         <div class="slide" data-index="9">
+    <div class="slide-layout">
+
             <div class="slide-content">
                 <div class="slide-title">
                     <span class="title-icon">
@@ -919,12 +1045,18 @@
                     ✦ 飞书套件 · 腾讯会议 · 公众号查询 · MCP接入
                 </div>
             </div>
+<div class="slide-image">
+            <img src="./assets/10.JPG" alt="Slide 10">
+        </div>
+    </div>
         </div>
 
         <!-- ============================================================ -->
         <!-- SLIDE 11: 第6章下 -->
         <!-- ============================================================ -->
         <div class="slide" data-index="10">
+    <div class="slide-layout">
+
             <div class="slide-content">
                 <div class="slide-title">
                     <span class="title-icon">
@@ -947,12 +1079,18 @@
                     ✦ RRULE调度 · 去重键 · 数据透视表 · 安全确认
                 </div>
             </div>
+<div class="slide-image">
+            <img src="./assets/11.JPG" alt="Slide 11">
+        </div>
+    </div>
         </div>
 
         <!-- ============================================================ -->
         <!-- SLIDE 12: 第7章 -->
         <!-- ============================================================ -->
         <div class="slide" data-index="11">
+    <div class="slide-layout">
+
             <div class="slide-content">
                 <div class="slide-title">
                     <span class="title-icon">
@@ -976,12 +1114,18 @@
                     <span>✦ 先扫描，后执行</span>
                 </div>
             </div>
+<div class="slide-image">
+            <img src="./assets/12.JPG" alt="Slide 12">
+        </div>
+    </div>
         </div>
 
         <!-- ============================================================ -->
         <!-- SLIDE 13: 第8章 -->
         <!-- ============================================================ -->
         <div class="slide" data-index="12">
+    <div class="slide-layout">
+
             <div class="slide-content">
                 <div class="slide-title">
                     <span class="title-icon">
@@ -1008,12 +1152,18 @@
                     月均 4000–5000 积分 · 签到 + 月度额度 + 新手任务
                 </div>
             </div>
+<div class="slide-image">
+            <img src="./assets/13.JPG" alt="Slide 13">
+        </div>
+    </div>
         </div>
 
         <!-- ============================================================ -->
         <!-- SLIDE 14: 第9章 -->
         <!-- ============================================================ -->
         <div class="slide" data-index="13">
+    <div class="slide-layout">
+
             <div class="slide-content">
                 <div class="slide-title">
                     <span class="title-icon">
@@ -1036,12 +1186,18 @@
                     <span>✦ 腾讯 · 阿里 · 字节 · 智谱 · MiniMax · 阶跃 · 商汤 · 360</span>
                 </div>
             </div>
+<div class="slide-image">
+            <img src="./assets/14.JPG" alt="Slide 14">
+        </div>
+    </div>
         </div>
 
         <!-- ============================================================ -->
         <!-- SLIDE 15: 第10章 -->
         <!-- ============================================================ -->
         <div class="slide" data-index="14">
+    <div class="slide-layout">
+
             <div class="slide-content">
                 <div class="slide-title">
                     <span class="title-icon">
@@ -1063,12 +1219,18 @@
                     AI生产层 · 知识存储层 · 知识编译层 · 个人复利知识库
                 </div>
             </div>
+<div class="slide-image">
+            <img src="./assets/15.JPG" alt="Slide 15">
+        </div>
+    </div>
         </div>
 
         <!-- ============================================================ -->
         <!-- SLIDE 16: 结语 -->
         <!-- ============================================================ -->
         <div class="slide" data-index="15">
+    <div class="slide-layout">
+
             <div class="slide-content">
                 <div class="slide-title">
                     <span class="title-icon">
@@ -1097,6 +1259,8 @@
                     ✦ 感谢参与 · 第49场 AI分享会 ✦
                 </div>
             </div>
+<div class="slide-image empty"></div>
+    </div>
         </div>
 
     </div><!-- /slides-wrapper -->
