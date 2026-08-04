@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI分享会第49场 · WorkBuddy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ===== 星空 Canvas ===== -->
+<canvas id="stars-canvas"></canvas>
+<!-- ===== 粒子 Canvas ===== -->
+<canvas id="particle-canvas"></canvas>
+<!-- ===== 水印 ===== -->
+<div class="watermark-container">
+<div class="watermark-text">machinariumAIsupport</div>
+<div class="watermark-circuit"></div>
+</div>
+<!-- ===== 明暗切换 ===== -->
+<header class="top-nav" id="topNav"><div class="nav-brand"><div class="session-name">AI 分享会 · 第 49 场</div><div class="course-name">清单系列：智能体实战 · 搭建自己的工作环境</div></div><div class="nav-title" id="navTitle">清单系列：智能体实战 · 搭建自己的工作环境</div><div class="nav-actions"><button aria-label="切换明暗模式" class="theme-toggle" id="themeToggle"><svg id="themeIcon" viewbox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button></div></header>
+<!-- ===== 幻灯片容器 ===== -->
+<div class="slides-wrapper" id="slidesWrapper"><div class="slide active" data-index="0"><div class="slide-layout"><div class="slide-title" data-title="清单系列：智能体实战 · 搭建自己的工作环境"></div><div class="image-stage">
+<button aria-label="上一页" class="side-nav side-prev" data-dir="prev">
+<div class="geo-3d geo-left">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+<div class="slide-image">
+<img alt="Slide 1" src="../assets/01.JPG"/>
+<canvas class="border-particles" id="bpCanvas0"></canvas>
+</div>
+<button aria-label="下一页" class="side-nav side-next" data-dir="next">
+<div class="geo-3d geo-right">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+</div><div class="slide-footer" style="margin-top:clamp(10px,1.2vh,18px);display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:clamp(10px,0.8vw,14px);color:var(--text-secondary);opacity:0.5;font-weight:300;">
+<span>✦ 小班课 · 选修</span>
+<span>✦ 线下实操辅导</span>
+<span>✦ 腾讯生态深度集成</span>
+</div></div></div><div class="slide toc-slide" data-index="1"><div class="slide-layout">
+<button aria-label="上一页" class="side-nav side-prev" data-dir="prev">
+<div class="geo-3d geo-left">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+<div class="toc-center"><div class="slide-content" style="display:block;">
+<div class="slide-title">
+<span class="title-icon">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 32 32">
+<defs>
+<lineargradient id="g-accent" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#4A9FF5"></stop>
+<stop offset="100%" stop-color="#6C5CE7"></stop>
+</lineargradient>
+</defs>
+<rect height="24" rx="2" stroke="url(#g-accent)" width="24" x="4" y="4"></rect>
+<path d="M10 10 L22 10 M10 16 L18 16 M10 22 L14 22" opacity="0.6" stroke="url(#g-accent)"></path>
+</svg>
+</span>
+                    课程目录
+                    <span class="slide-number">总览</span>
+</div>
+<div class="toc-grid">
+<div class="toc-item"><span class="toc-num">01</span><span class="toc-label">智能体是什么 · 概念筑基</span></div>
+<div class="toc-item"><span class="toc-num">02</span><span class="toc-label">WorkBuddy 是什么 &amp; 为什么推荐</span></div>
+<div class="toc-item"><span class="toc-num">03</span><span class="toc-label">工作空间 —— 从第一步就做对</span></div>
+<div class="toc-item"><span class="toc-num">04</span><span class="toc-label">三大模式 + 三层记忆</span></div>
+<div class="toc-item"><span class="toc-num">05</span><span class="toc-label">10个深度技巧 · 上</span></div>
+<div class="toc-item"><span class="toc-num">06</span><span class="toc-label">10个深度技巧 · 下</span></div>
+<div class="toc-item"><span class="toc-num">07</span><span class="toc-label">自动化 + 微信联动 · 无感办公</span></div>
+<div class="toc-item"><span class="toc-num">08</span><span class="toc-label">免费账号如何拿积分</span></div>
+<div class="toc-item"><span class="toc-num">09</span><span class="toc-label">主流智能体深度对比 · 选型决策</span></div>
+<div class="toc-item"><span class="toc-num">10</span><span class="toc-label">组合技 · WorkBuddy + Obsidian + LLM Wiki</span></div>
+</div>
+<div style="margin-top:clamp(6px,0.6vh,12px);font-size:clamp(11px,0.8vw,15px);color:var(--text-secondary);opacity:0.5;text-align:center;letter-spacing:0.04em;">
+                    共 10 章 · 含 9 场实战演练
+                </div>
+</div></div>
+<button aria-label="下一页" class="side-nav side-next" data-dir="next">
+<div class="geo-3d geo-right">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+</div></div><div class="slide" data-index="2"><div class="slide-layout"><div class="slide-title" data-title="第1章：智能体是什么——概念筑基"></div><div class="image-stage">
+<button aria-label="上一页" class="side-nav side-prev" data-dir="prev">
+<div class="geo-3d geo-left">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+<div class="slide-image">
+<img alt="Slide 2" src="../assets/02.JPG"/>
+<canvas class="border-particles" id="bpCanvas2"></canvas>
+</div>
+<button aria-label="下一页" class="side-nav side-next" data-dir="next">
+<div class="geo-3d geo-right">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+</div><div class="slide-footer" style="margin-top:clamp(4px,0.4vh,8px);display:flex;gap:10px;flex-wrap:wrap;font-size:clamp(11px,0.8vw,14px);color:var(--text-secondary);opacity:0.5;">
+<span>✦ 大模型 · 对话机器人 · 智能体</span>
+<span>✦ 2025 问答时代 → 2026 智能体时代</span>
+</div></div></div><div class="slide" data-index="3"><div class="slide-layout"><div class="slide-title" data-title="第2章：WorkBuddy 是什么 &amp; 为什么这次课推荐它"></div><div class="image-stage">
+<button aria-label="上一页" class="side-nav side-prev" data-dir="prev">
+<div class="geo-3d geo-left">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+<div class="slide-image">
+<img alt="Slide 3" src="../assets/03.JPG"/>
+<canvas class="border-particles" id="bpCanvas3"></canvas>
+</div>
+<button aria-label="下一页" class="side-nav side-next" data-dir="next">
+<div class="geo-3d geo-right">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+</div><div class="slide-footer" style="margin-top:clamp(4px,0.4vh,8px);font-size:clamp(11px,0.8vw,14px);color:var(--text-secondary);opacity:0.5;">
+                    ✦ 腾讯生态 · 微信联动 · 国内同类第一
+                </div></div></div><div class="slide" data-index="4"><div class="slide-layout"><div class="slide-title" data-title="实战演练1：安装、登录与首次环境检测 + 实战演练2：登录后必做的6项基础配置"></div><div class="image-stage">
+<button aria-label="上一页" class="side-nav side-prev" data-dir="prev">
+<div class="geo-3d geo-left">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+<div class="slide-image">
+<img alt="Slide 4" src="../assets/04.JPG"/>
+<canvas class="border-particles" id="bpCanvas4"></canvas>
+</div>
+<button aria-label="下一页" class="side-nav side-next" data-dir="next">
+<div class="geo-3d geo-right">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+</div><div class="slide-footer" style="display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:clamp(4px,0.4vh,8px);font-size:clamp(11px,0.8vw,14px);color:var(--text-secondary);opacity:0.5;">
+<span>✦ 工作空间位置 · 记忆开关 · 模型选择</span>
+<span>✦ 微信绑定 · 聊天风格 · 自定义指令</span>
+</div></div></div><div class="slide" data-index="5"><div class="slide-layout"><div class="slide-title" data-title="第3章：工作空间——从第一步就做对 + 实战演练3：创建“猎头人才寻访”工作空间"></div><div class="image-stage">
+<button aria-label="上一页" class="side-nav side-prev" data-dir="prev">
+<div class="geo-3d geo-left">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+<div class="slide-image">
+<img alt="Slide 5" src="../assets/05.JPG"/>
+<canvas class="border-particles" id="bpCanvas5"></canvas>
+</div>
+<button aria-label="下一页" class="side-nav side-next" data-dir="next">
+<div class="geo-3d geo-right">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+</div><div class="slide-footer" style="margin-top:clamp(4px,0.4vh,8px);font-size:clamp(11px,0.8vw,14px);color:var(--text-secondary);opacity:0.5;">
+                    ✦ 权限隔离 · 上下文纯净 · 便于追溯 · 团队协作
+                </div></div></div><div class="slide" data-index="6"><div class="slide-layout"><div class="slide-title" data-title="第4章：三大模式 + 三层记忆——核心能力框架 + 实战演练4：用Plan模式拆解一个棘手的招聘需求"></div><div class="image-stage">
+<button aria-label="上一页" class="side-nav side-prev" data-dir="prev">
+<div class="geo-3d geo-left">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+<div class="slide-image">
+<img alt="Slide 6" src="../assets/06.JPG"/>
+<canvas class="border-particles" id="bpCanvas6"></canvas>
+</div>
+<button aria-label="下一页" class="side-nav side-next" data-dir="next">
+<div class="geo-3d geo-right">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+</div><div class="slide-footer" style="font-size:clamp(11px,0.8vw,14px);color:var(--text-secondary);opacity:0.5;margin-top:clamp(2px,0.2vh,6px);">
+                    ✦ 云端记忆 · 用户级记忆 · 工作区记忆
+                </div></div></div><div class="slide" data-index="7"><div class="slide-layout"><div class="slide-title" data-title="第5章：10个深度技巧 + 猎头场景穿插（上）"></div><div class="image-stage">
+<button aria-label="上一页" class="side-nav side-prev" data-dir="prev">
+<div class="geo-3d geo-left">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+<div class="slide-image">
+<img alt="Slide 7" src="../assets/07.JPG"/>
+<canvas class="border-particles" id="bpCanvas7"></canvas>
+</div>
+<button aria-label="下一页" class="side-nav side-next" data-dir="next">
+<div class="geo-3d geo-right">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+</div><div class="slide-footer" style="font-size:clamp(10px,0.7vw,13px);color:var(--text-secondary);opacity:0.4;margin-top:clamp(2px,0.2vh,4px);">
+                    ✦ /help · /clear · 自然语言驱动
+                </div></div></div><div class="slide" data-index="8"><div class="slide-layout"><div class="slide-title" data-title="第5章：10个深度技巧 + 猎头场景穿插（下）"></div><div class="image-stage">
+<button aria-label="上一页" class="side-nav side-prev" data-dir="prev">
+<div class="geo-3d geo-left">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+<div class="slide-image">
+<img alt="Slide 8" src="../assets/08.JPG"/>
+<canvas class="border-particles" id="bpCanvas8"></canvas>
+</div>
+<button aria-label="下一页" class="side-nav side-next" data-dir="next">
+<div class="geo-3d geo-right">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+</div><div class="slide-footer" style="font-size:clamp(10px,0.7vw,13px);color:var(--text-secondary);opacity:0.4;margin-top:clamp(2px,0.2vh,4px);">
+                    ✦ OCR识别 · 结构化输出 · 风险提示
+                </div></div></div><div class="slide" data-index="9"><div class="slide-layout"><div class="slide-title" data-title="第6章：10个深度技巧 + 猎头场景穿插（下）"></div><div class="image-stage">
+<button aria-label="上一页" class="side-nav side-prev" data-dir="prev">
+<div class="geo-3d geo-left">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+<div class="slide-image">
+<img alt="Slide 9" src="../assets/09.JPG"/>
+<canvas class="border-particles" id="bpCanvas9"></canvas>
+</div>
+<button aria-label="下一页" class="side-nav side-next" data-dir="next">
+<div class="geo-3d geo-right">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+</div><div class="slide-footer" style="font-size:clamp(10px,0.7vw,13px);color:var(--text-secondary);opacity:0.4;margin-top:clamp(4px,0.4vh,8px);">
+                    ✦ 飞书套件 · 腾讯会议 · 公众号查询 · MCP接入
+                </div></div></div><div class="slide" data-index="10"><div class="slide-layout"><div class="slide-title" data-title="第7章：自动化 + 微信联动——无感办公"></div><div class="image-stage">
+<button aria-label="上一页" class="side-nav side-prev" data-dir="prev">
+<div class="geo-3d geo-left">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+<div class="slide-image">
+<img alt="Slide 11" src="../assets/11.JPG"/>
+<canvas class="border-particles" id="bpCanvas10"></canvas>
+</div>
+<button aria-label="下一页" class="side-nav side-next" data-dir="next">
+<div class="geo-3d geo-right">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+</div><div class="slide-footer" style="font-size:clamp(11px,0.8vw,14px);color:var(--text-secondary);opacity:0.5;margin-top:clamp(4px,0.4vh,8px);display:flex;flex-wrap:wrap;gap:4px 18px;">
+<span>✦ 每日行业早报</span>
+<span>✦ 日报/周报自动生成</span>
+<span>✦ 远程遥控（微信联动）</span>
+<span>✦ 先扫描，后执行</span>
+</div></div></div><div class="slide" data-index="11"><div class="slide-layout"><div class="slide-title" data-title="第8章：免费账号如何拿积分"></div><div class="image-stage">
+<button aria-label="上一页" class="side-nav side-prev" data-dir="prev">
+<div class="geo-3d geo-left">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+<div class="slide-image">
+<img alt="Slide 12" src="../assets/12.JPG"/>
+<canvas class="border-particles" id="bpCanvas11"></canvas>
+</div>
+<button aria-label="下一页" class="side-nav side-next" data-dir="next">
+<div class="geo-3d geo-right">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+</div><div class="slide-footer" style="font-size:clamp(10px,0.7vw,13px);color:var(--text-secondary);opacity:0.4;margin-top:clamp(4px,0.4vh,8px);text-align:center;">
+                    月均 4000–5000 积分 · 签到 + 月度额度 + 新手任务
+                </div></div></div><div class="slide" data-index="12"><div class="slide-layout"><div class="slide-title" data-title="第9章：主流智能体深度对比——帮你做选型决策 · 国外"></div><div class="image-stage">
+<button aria-label="上一页" class="side-nav side-prev" data-dir="prev">
+<div class="geo-3d geo-left">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+<div class="slide-image">
+<img alt="Slide 13" src="../assets/13.JPG"/>
+<canvas class="border-particles" id="bpCanvas12"></canvas>
+</div>
+<button aria-label="下一页" class="side-nav side-next" data-dir="next">
+<div class="geo-3d geo-right">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+</div><div class="slide-footer" style="font-size:clamp(10px,0.7vw,13px);color:var(--text-secondary);opacity:0.45;margin-top:clamp(4px,0.4vh,8px);display:flex;flex-wrap:wrap;gap:4px 14px;">
+<span>✦ Cursor · Codex · Claude Code · Gemini</span>
+<span>✦ Hermes · OpenClaw</span>
+<span>✦ 腾讯 · 阿里 · 字节 · 智谱 · MiniMax · 阶跃 · 商汤 · 360</span>
+</div></div></div><div class="slide" data-index="13"><div class="slide-layout"><div class="slide-title" data-title="第9章：主流智能体深度对比——帮你做选型决策 · 国内"></div><div class="image-stage">
+<button aria-label="上一页" class="side-nav side-prev" data-dir="prev">
+<div class="geo-3d geo-left">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+<div class="slide-image">
+<img alt="Slide 10" src="../assets/10.JPG"/>
+<canvas class="border-particles" id="bpCanvas13"></canvas>
+</div>
+<button aria-label="下一页" class="side-nav side-next" data-dir="next">
+<div class="geo-3d geo-right">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+</div><div class="slide-footer" style="font-size:clamp(10px,0.7vw,13px);color:var(--text-secondary);opacity:0.45;margin-top:clamp(4px,0.4vh,8px);display:flex;flex-wrap:wrap;gap:4px 14px;">
+<span>✦ Cursor · Codex · Claude Code · Gemini</span>
+<span>✦ Hermes · OpenClaw</span>
+<span>✦ 腾讯 · 阿里 · 字节 · 智谱 · MiniMax · 阶跃 · 商汤 · 360</span>
+</div></div></div><div class="slide" data-index="14"><div class="slide-layout"><div class="slide-title" data-title="第10章：组合技——WorkBuddy + Obsidian + LLM Wiki"></div><div class="image-stage">
+<button aria-label="上一页" class="side-nav side-prev" data-dir="prev">
+<div class="geo-3d geo-left">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+<div class="slide-image">
+<img alt="Slide 14" src="../assets/14.JPG"/>
+<canvas class="border-particles" id="bpCanvas14"></canvas>
+</div>
+<button aria-label="下一页" class="side-nav side-next" data-dir="next">
+<div class="geo-3d geo-right">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+</div><div class="slide-footer" style="font-size:clamp(10px,0.7vw,13px);color:var(--text-secondary);opacity:0.4;margin-top:clamp(4px,0.4vh,8px);text-align:center;">
+                    AI生产层 · 知识存储层 · 知识编译层 · 个人复利知识库
+                </div></div></div><div class="slide" data-index="15"><div class="slide-layout"><div class="slide-title" data-title="结语 · 十句话回顾核心心法"></div><div class="image-stage">
+<button aria-label="上一页" class="side-nav side-prev" data-dir="prev">
+<div class="geo-3d geo-left">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+<div class="slide-image">
+<img alt="Slide 15" src="../assets/15.JPG"/>
+<canvas class="border-particles" id="bpCanvas15"></canvas>
+</div>
+<button aria-label="下一页" class="side-nav side-next" data-dir="next">
+<div class="geo-3d geo-right">
+<div class="geo-ring r1"></div>
+<div class="geo-ring r2"></div>
+<div class="geo-ring r3"></div>
+<div class="geo-core"></div>
+</div>
+</button>
+</div><div class="slide-footer" style="margin-top:clamp(6px,0.6vh,12px);text-align:center;font-size:clamp(12px,1vw,18px);color:var(--text-secondary);opacity:0.5;letter-spacing:0.06em;">
+                    ✦ 感谢参与 · 第49场 AI分享会 ✦
+                </div></div></div></div><!-- /slides-wrapper -->
+<!-- ===== 底部导航 ===== -->
+<div class="slide-nav" id="slideNav"><div class="nav-dots-left" id="dotsLeft"></div>
+<div class="nav-copyright">© machinariumAIsupport</div>
+<div class="nav-dots-right" id="dotsRight"></div>
+<span class="nav-counter" id="navCounter">1 / 16</span></div>
+<!-- ===== 版权 ===== -->
+<script src="script.js"></script>
